@@ -1,0 +1,95 @@
+{
+  "active_wells": 127551,
+  "categories": {
+    "1 High-potential production": 201,
+    "2 Standard production": 110921,
+    "3 Injection / disposal": 9848,
+    "4 Observation / monitoring": 66,
+    "5 Gas storage": 315,
+    "6 Water source": 519,
+    "Excluded": 5681
+  },
+  "cbm_wells": 155,
+  "disposal_wells": 2441,
+  "disposal_bbl_2025": 752396036.0,
+  "arbuckle_share": 0.2588,
+  "horizontal_completions": 1522,
+  "frac_parsed_share": 0.903,
+  "median_frac_bbl": 455016.5,
+  "frac_demand_bbl_yr": 222755260.04761901,
+  "hubs": 48,
+  "clustered_demand_share": 0.953,
+  "margin_before_transport": 0.63,
+  "break_even_pipe_mi": 24.2,
+  "break_even_pipe_median_mi": 19.0,
+  "break_even_truck_mi": 2.5,
+  "cautious_max_mi": 8.2,
+  "p_save_10mi": {
+    "pipe": 0.764,
+    "truck": 0.067
+  },
+  "mode_network": {
+    "reuse_bbl_yr": 205405479.51587301,
+    "savings_yr": 102124831.8587837
+  },
+  "cautious_network": {
+    "pairs": 267,
+    "reuse_bbl_yr": 186689183.76984125,
+    "avg_miles": 4.3,
+    "share_of_hub_demand": 0.879,
+    "commercial_bbl_yr": 143537238.2222222,
+    "arbuckle_bbl_yr": 7437408.0,
+    "fresh_acre_ft_yr": 24062.845917952316,
+    "savings_p10": -7705925.068865258,
+    "savings_p50": 77128061.15339833,
+    "savings_p90": 154206364.8005559,
+    "p_positive": 0.877
+  },
+  "top_operator": {
+    "name": "S & S STAR OPERATING, LLC",
+    "bbl_yr": 51954077.515873015
+  },
+  "tornado": {
+    "pipe_per_mile": {
+      "at_low": 101973885.0,
+      "at_high": 86333585.0
+    },
+    "fresh_water": {
+      "at_low": 68757074.0,
+      "at_high": 115429370.0
+    },
+    "disposal_fee": {
+      "at_low": 40753697.0,
+      "at_high": 227442880.0
+    },
+    "treatment": {
+      "at_low": 149033423.0,
+      "at_high": -76860489.0
+    }
+  },
+  "quakes_by_year": {
+    "2011": 149,
+    "2012": 79,
+    "2013": 253,
+    "2014": 1881,
+    "2015": 2778,
+    "2016": 2005,
+    "2017": 944,
+    "2018": 577,
+    "2019": 219,
+    "2020": 127,
+    "2021": 115,
+    "2022": 77,
+    "2023": 53,
+    "2024": 66,
+    "2025": 28
+  },
+  "cws_pop": 3582334.0,
+  "cws_pop_med_high_stress": 1958977.0,
+  "high_potential": {
+    "wells": 201,
+    "cbm_wells": 155,
+    "cbm_median_miles_to_frac": 54.6,
+    "share_within_pipe_break_even": 0.453
+  }
+}

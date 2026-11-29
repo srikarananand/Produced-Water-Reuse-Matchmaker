@@ -1,0 +1,11 @@
+Active wells classified: 127,551
+Disposal wells with 2025 volume: 2,441; disposed 752 million bbl; Arbuckle share 26%
+Horizontal completions 2023-2025: 1,522; median frac fluid 455,016 bbl; demand 223 million bbl/yr
+Demand zones: 48; clustered share of demand 95%
+Mode network reuse: 205 million bbl/yr, savings $102M/yr at mode costs
+Cautious network reuse: 187 million bbl/yr (88% of zone demand, 25% of disposal); pairs within 8.2 mi
+Fresh water avoided: 24,063 acre-feet/yr
+Break-even distance at mode costs: pipe 24.2 mi, truck 2.5 mi
+Cautious network savings: median $77M/yr (10th-90th pct $-8M to $154M); P(>0) 88%
+Top zone: Z01 (Canadian), 71 wells, reuse 12.6 million bbl/yr, median savings $5.9M/yr
+People served by systems in medium-high or worse baseline stress: 1,958,977 of 3,582,334

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where Does Produced Water Reuse Pay? An Oklahoma Proximity Study</title>
+<style>
+:root{--ink:#14213d;--mut:#5b6577;--line:#dfe3ea;--bg:#f6f7f9;--card:#fff;--acc:#1f5fbf;--warn:#b4391f;--ok:#2a7a4b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:21px;margin:44px 0 6px;padding-top:14px;border-top:2px solid var(--ink)}h3{font-size:16px;margin:22px 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0}
+.card img{width:100%;height:auto;display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}.kpi b{display:block;font-size:30px;line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child,th.l,td.l{text-align:left}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);background:#fafbfc;position:sticky;top:0;cursor:pointer}
+.scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.note{font-size:13px;color:var(--mut)}.callout{border-left:4px solid var(--acc);background:#eef3fb;padding:10px 14px;margin:14px 0;border-radius:0 6px 6px 0}
+input,button{font:inherit;padding:7px 9px;border:1px solid #c5ccd8;border-radius:6px;background:#fff}input{width:100%}button{background:var(--acc);color:#fff;border-color:var(--acc);cursor:pointer}
+.k{display:inline-block;min-width:104px;font-weight:700;color:var(--acc);text-transform:uppercase;font-size:12px;letter-spacing:.06em}.scr p{margin:6px 0}.exh{font-weight:700;font-size:14px;margin:18px 0 6px}.src{font-size:12px;color:var(--mut);margin:6px 0 14px}ol.rec{padding-left:22px}ol.rec li{margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.lbl{font-size:12px;color:var(--mut)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.res div{border:1px solid var(--line);border-radius:6px;padding:10px 12px}.res b{font-size:22px;display:block}
+.pos{color:var(--ok)}.neg{color:var(--warn)}
+ul{padding-left:20px}li{margin:3px 0}code{background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:13px}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.res{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="tag">Energy and water analytics case study · Oklahoma produced water</div>
+<h1>Where Does Produced Water Reuse Pay?</h1>
+<p class="sub">A proximity and cost study for water midstream companies, operators and state water planners, built on Oklahoma Corporation Commission well, disposal and completion records with EPA, WRI, U.S. Drought Monitor and USGS data.</p>
+<p class="sub"><b>Where this started:</b> during my Research Analyst internship at the Hamm Institute for American Energy at Oklahoma State University (2025), I worked from a report that catalogued the public Oklahoma well and water datasets and grouped wells into six categories. This study takes that dataset list and asks a business question the report did not: what does the distance between produced water and frac demand do to the economics of reuse?</p>
+
+<h2>Executive summary</h2>
+<div class="card scr">
+<p><span class="k">Situation</span> Oklahoma injected {{disposal_m}} million barrels of produced water into disposal wells in 2025, {{arb_pct}} of it into the Arbuckle formation tied to the 2014 to 2016 earthquakes. In the same period, each new horizontal well used a median {{median_frac_k}} thousand barrels of frac fluid, most of it fresh water.</p>
+<p><span class="k">Complication</span> Reuse only pays if the water does not have to travel far. Trucking eats the margin within about {{be_truck}} miles, and pipe within about {{be_pipe}} miles at typical costs. Nobody has mapped which disposal wells sit close enough to which drilling areas, or how sure the savings are.</p>
+<p><span class="k">Resolution</span> Build short pipe networks around {{hubs}} drilling hubs, fed by nearby commercial disposal wells. The cautious network keeps every link under about 8 miles, still covers {{cautious_share}} of hub demand, and saves a median ${{p50_m}}M a year.</p>
+</div>
+<div class="kpis">
+<div class="kpi"><b>{{be_pipe}} mi</b><span>pipe break-even at mode costs ({{be_pipe_med}} mi at median costs); truck breaks even at {{be_truck}} mi</span></div>
+<div class="kpi"><b>{{cautious_m}}M bbl/yr</b><span>reuse the cautious network can supply, {{cautious_share}} of hub frac demand</span></div>
+<div class="kpi"><b>${{p50_m}}M/yr</b><span>median savings; 10th to 90th percentile {{p10_m}} to {{p90_m}}</span></div>
+<div class="kpi"><b>{{p_pos}}</b><span>chance the cautious network saves money across {{n_draws}} cost draws</span></div>
+</div>
+<h3>Recommendations</h3>
+<ol class="rec">
+<li><b>Plan reuse by pipe or layflat, not trucks.</b> At 10 miles pipe saves money in {{p10_pipe}} of cost draws and trucking in {{p10_truck}}. This matches the Oklahoma Produced Water Working Group finding that reuse needs supply within 30 to 35 miles and cannot be done by truck.</li>
+<li><b>Start in the STACK core.</b> Hubs Z01, Z02 and Z05 in Canadian County hold the largest savings, each with at least an 83% chance of saving money. Commercial disposal wells already supply {{commercial_m}} of the {{cautious_m}} million barrels in the cautious plan, so the first deals are with commercial disposal operators.</li>
+<li><b>Lock in the treatment cost before anything else.</b> Treatment swings network savings from {{t_lo}} to {{t_hi}} a year. Pipe cost per mile moves it by only ${{pipe_swing}}M.</li>
+<li><b>Sell reuse as a water and cost story, not a seismic one.</b> Only {{arb_reuse_m}} million barrels a year of the plan comes out of the Arbuckle, because most frac demand sits near shallower disposal zones. Kingfisher (Z32) and Major (Z35) are the exceptions worth naming.</li>
+</ol>
+
+<h2>Supply is 3.4 times demand, so distance, not volume, is the limit</h2>
+<p>Disposal wells reported {{disposal_m}} million barrels in 2025 across {{swd_n}} wells. Frac demand from {{h_n}} horizontal wells completed 2023 to 2025 averages {{demand_m}} million barrels a year, {{demand_share}} of disposal. Frac volumes come from the free-text treatment field on OCC completion reports; {{parsed}} parsed directly and the rest use the county median.</p>
+<div class="exh">Exhibit 1 · Disposal supply, frac demand and water stress</div>
+<div class="card"><img alt="Map of disposal wells, frac demand hubs and water stress" src="data:image/png;base64,{{img_opportunity_map}}"></div>
+<p class="src">Orange circles are disposal wells sized by 2025 volume. Black points are 2023 to 2025 horizontal completions. Shading is Aqueduct 4.0 baseline water stress. Sources: OCC, WRI Aqueduct 4.0, Census TIGERweb.</p>
+
+<h2>Reuse saves ${{margin}} a barrel before transport, and distance spends it</h2>
+<p>Savings per barrel = disposal fee avoided + fresh water purchase avoided − treatment − transport. Each input is drawn {{n_draws}} times from a triangular distribution over published ranges.</p>
+<div class="exh">Exhibit 2 · Net savings per barrel by distance, pipe vs truck</div>
+<div class="card"><img alt="Savings per barrel by distance" src="data:image/png;base64,{{img_savings_vs_distance}}"></div>
+<p class="src">Lines are the median draw; bands run from the 10th to the 90th percentile. Route miles are 1.3 times straight-line miles.</p>
+<div class="callout"><b>So what:</b> a pipe within 8 miles saves money in at least 80% of cost draws. Past about 19 miles it loses money in the median case. Trucking loses money almost everywhere.</div>
+
+<h3>Try your own costs</h3>
+<div class="card">
+<p class="note" style="margin-top:0">Change any input to see savings per barrel at a given distance. Runs in your browser.</p>
+<div class="grid">
+<label><span class="lbl">Disposal fee avoided ($/bbl)</span><input id="c_disp" type="number" step="0.05" value="0.80"></label>
+<label><span class="lbl">Fresh water avoided ($/bbl)</span><input id="c_fresh" type="number" step="0.05" value="0.40"></label>
+<label><span class="lbl">Treatment ($/bbl)</span><input id="c_treat" type="number" step="0.05" value="0.57"></label>
+<label><span class="lbl">Pipe ($/bbl per mile)</span><input id="c_pipe" type="number" step="0.005" value="0.02"></label>
+<label><span class="lbl">Truck ($/bbl per mile, plus $0.50 fixed)</span><input id="c_truck" type="number" step="0.005" value="0.04"></label>
+<label><span class="lbl">Straight-line miles</span><input id="c_mi" type="number" step="1" value="10"></label>
+</div>
+<div class="res"><div><span class="lbl">Pipe or layflat</span><b id="r_pipe"></b><span class="note" id="r_pipe_be"></span></div><div><span class="lbl">Truck</span><b id="r_truck"></b><span class="note" id="r_truck_be"></span></div></div>
+</div>
+
+<h2>Treatment cost and the disposal fee decide the answer</h2>
+<div class="exh">Exhibit 3 · Cautious network savings when one input moves to its low or high value</div>
+<div class="card"><img alt="Sensitivity of savings to each cost input" src="data:image/png;base64,{{img_sensitivity_tornado}}"></div>
+<p class="src">Other inputs held at their mode. Truck cost is left out because the cautious network uses only pipe.</p>
+
+<h2>Canadian County hubs rank first; Kingfisher and Major add Arbuckle relief</h2>
+<p>DBSCAN groups horizontal wells within 10 km of each other (at least 8 wells), and k-means splits any cluster wider than a 12 km hub. A linear program then matches disposal wells to hubs to maximize expected savings, capped by each well's 2025 volume and each hub's demand. The score is 50% median savings, 25% community water stress and 25% Arbuckle volume diverted, each scaled 0 to 1.</p>
+<div class="exh">Exhibit 4 · Top 10 hubs, median savings and bad-cost case</div>
+<div class="card"><img alt="Top 10 hubs by opportunity score" src="data:image/png;base64,{{img_zone_ranking}}"></div>
+<div class="exh">Exhibit 5 · All {{hubs}} hubs (click a header to sort)</div>
+<div class="scroll"><table id="zt">{{zone_table}}</table></div>
+<p class="src">Source: analysis in this repository; full columns in <code>outputs/opportunity_zones.csv</code>.</p>
+
+<h2>Earthquakes fell after volume limits, so the seismic case for reuse is small today</h2>
+<div class="exh">Exhibit 6 · Earthquakes M2.5+ in Oklahoma by year</div>
+<div class="card"><img alt="Earthquakes by year" src="data:image/png;base64,{{img_earthquakes_by_year}}"></div>
+<p class="src">Source: USGS earthquake catalog, events inside Oklahoma county boundaries.</p>
+<p>Events peaked at {{q2015}} in 2015 and fell to {{q2025}} in 2025 after OCC limits on Arbuckle disposal. The report's {{cbm_n}} high-potential coal-bed methane wells sit in the Arkoma Basin, a median {{hp_mi}} miles from new frac demand, well past the break-even distance.</p>
+
+<h2>Communities</h2>
+<p>{{pop_hi_m}} million of the {{pop_m}} million people on community water systems ({{pop_hi_share}}) are in basins Aqueduct 4.0 rates medium-high stress or worse. The cautious network would avoid about {{acre_ft}} acre-feet of fresh water a year. The model does not trace which aquifer or reservoir each frac job would have drawn from, so this is fresh water avoided in stressed basins, not water returned to a specific town.</p>
+
+<h2>What the analysis does not cover: assumptions and limits</h2>
+<ul>
+<li><b>Published cost ranges.</b> Several come from the Permian. Oklahoma operators would replace them with their own contract rates; the calculator above shows how.</li>
+<li><b>Full replacement.</b> Frac fluid is treated as fully replaceable by treated produced water. Some operators blend, and high-salinity Mississippian water needs compatible chemistry.</li>
+<li><b>Demand proxy.</b> 2023 to 2025 completions stand in for the next few years. Drilling moves with prices.</li>
+<li><b>Distances.</b> Measured from each disposal well to the hub center. Pipe inside a hub to each pad is a cost fresh water would also carry.</li>
+<li><b>Annual timing.</b> Real frac jobs are lumpy and need storage, which adds cost.</li>
+</ul>
+
+<p class="note" style="margin-top:40px">Sources: Oklahoma Corporation Commission (RBDMS wells, 2025 UIC injection volumes, completions); EPA Community Water System service areas; WRI Aqueduct 4.0; U.S. Drought Monitor county statistics 2021 to 2025; USGS earthquake catalog; Census TIGERweb. Cost ranges: OWRB Oklahoma Produced Water Working Group (2017), Collins, Texas Water Intelligence (2016), Wood Mackenzie (2018). Method details: <code>docs/METHODOLOGY.md</code>.</p>
+</main>
+<script>
+const RF=1.3,TF=0.5,ids=['c_disp','c_fresh','c_treat','c_pipe','c_truck','c_mi'];
+const v=id=>parseFloat(document.getElementById(id).value)||0,usd=x=>(x<0?'−$':'$')+Math.abs(x).toFixed(2)+' per bbl';
+function calc(){const base=v('c_disp')+v('c_fresh')-v('c_treat'),mi=v('c_mi');
+ const sp=base-mi*RF*v('c_pipe'),st=base-TF-mi*RF*v('c_truck');
+ const put=(id,x)=>{const e=document.getElementById(id);e.textContent=usd(x);e.className=x>=0?'pos':'neg'};
+ put('r_pipe',sp);put('r_truck',st);
+ const be=(m,r)=>r>0&&m>0?`breaks even at ${(m/(RF*r)).toFixed(1)} mi`:'does not break even';
+ document.getElementById('r_pipe_be').textContent=be(base,v('c_pipe'));
+ document.getElementById('r_truck_be').textContent=be(base-TF,v('c_truck'))}
+ids.forEach(i=>document.getElementById(i).addEventListener('input',calc));calc();
+document.querySelectorAll('#zt th').forEach((th,i)=>th.addEventListener('click',()=>{const t=document.getElementById('zt'),rows=[...t.querySelectorAll('tr')].slice(1);
+ const asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';const key=r=>{const s=r.children[i].dataset.v??r.children[i].textContent;const n=parseFloat(s);return isNaN(n)?s:n};
+ rows.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*(asc?1:-1)}).forEach(r=>t.appendChild(r))}));
+</script>
+</body></html>
