@@ -6,6 +6,8 @@
 
 **Read the report:** `docs/index.html` (static page with a cost calculator; no server needed).
 
+**One-page business case:** [`docs/business-case.md`](docs/business-case.md): options, recommended plan, risks and next steps.
+
 **Walk through the analysis:** [notebooks/produced_water_reuse_matchmaker.ipynb](notebooks/produced_water_reuse_matchmaker.ipynb) ([Open in Colab](https://colab.research.google.com/github/srikarananand/Produced-Water-Reuse-Matchmaker/blob/main/notebooks/produced_water_reuse_matchmaker.ipynb))
 
 ## The answer
